@@ -1,0 +1,8 @@
+# frozen_string_literal: true
+
+Ransack.configure do |config|
+  config.add_predicate 'lteq_end_of_day',
+                       arel_predicate: 'lteq',
+                       formatter: proc { |v| v.to_date.end_of_day },
+                       compounds: false
+end

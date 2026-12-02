@@ -10,11 +10,18 @@ class ApplicationController < ActionController::Base
   include SessionsHelper
   include PagesHelper
 
-  before_action :check_logged_in
+  before_action :check_logged_in, :set_search_form
 
   def check_logged_in
     return if current_user
 
     redirect_to root_path
+  end
+
+  private
+
+  def set_search_form
+    @q = Video.ransack(params[:q])
+    @users = User.order(name: :asc)
   end
 end

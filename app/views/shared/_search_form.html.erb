@@ -1,0 +1,40 @@
+<% if current_user %>
+  <%= search_form_for @q, url: @user ? user_path(@user) : videos_path, method: :get do |f| %>
+    <% if @user %>
+      <%= f.hidden_field :user_id_eq, value: @user.id %>
+    <% else %>
+      <div>
+        <%= f.label :user_id_eq, 'ユーザーで絞る' %>
+        <%= f.collection_select :user_id_eq, @users, :id, :display_name, include_blank: 'すべて' %>
+      </div>
+    <% end %>
+    <div>
+      <%= f.label :created_within, 'すべて', value: '' %>
+      <%= f.radio_button :created_within, '', checked: params.dig(:q, :created_within).blank? %>
+    </div>
+    <div>
+      <%= f.label :created_within, '1ヶ月以内', value: '1_month' %>
+      <%= f.radio_button :created_within, '1_month' %>
+    </div>
+    <div>
+      <%= f.label :created_within, '6ヶ月以内', value: '6_months' %>
+      <%= f.radio_button :created_within, '6_months' %>
+    </div>
+    <div>
+      <%= f.label :created_within, '1年以内', value: '1_year' %>
+      <%= f.radio_button :created_within, '1_year' %>
+    </div>
+    <div>
+      <p><%= f.label :created_at_gteq, '開始日' %></p>
+      <%= f.date_field :created_at_gteq %>
+      <p><%= f.label :created_at_lteq_end_of_day, '終了日' %></p>
+      <%= f.date_field :created_at_lteq_end_of_day %>
+    </div>
+    <div>
+      <%= f.label :title_or_user_name_i_cont, 'フリーワード' %>
+      <%= f.search_field :title_or_user_name_i_cont %>
+    </div>
+
+    <%= f.submit '検索' %>
+  <% end %>
+<% end %>

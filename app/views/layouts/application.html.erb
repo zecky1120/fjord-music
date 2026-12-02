@@ -44,6 +44,7 @@
       <%= button_to "discordでログイン", "/auth/discord", method: :post, data: { turbo: false } %>
     <% end %>
   </header>
-    <%= yield %>
+  <%= render 'shared/search_form' %>
+  <%= yield %>
   </body>
 </html>
