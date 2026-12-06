@@ -44,7 +44,20 @@
       <%= button_to "discordでログイン", "/auth/discord", method: :post, data: { turbo: false } %>
     <% end %>
   </header>
-  <%= render 'shared/search_form' %>
+  <% if current_user %>
+    <div data-controller="modal">
+      <button type="button" data-action="modal#open">モーダル</button>
+
+      <dialog data-modal-target="dialog" data-action="click->modal#clickOutside">
+        <p>モーダルの中身</p>
+        <%= render 'shared/search_form' %>
+        <p>モーダルの中身</p>
+        <button type="button" data-action="click->modal#close">閉じる</button>
+      </dialog>
+    </div>
+  <% end %>
+
+
   <%= yield %>
   </body>
 </html>
