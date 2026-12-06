@@ -2,11 +2,7 @@
 
 module UsersHelper
   def user_name(user)
-    if user.name == user.nickname
-      user.name
-    else
-      "#{user.name}(#{user.nickname})"
-    end
+    user.display_name
   end
 
   def user_avatar(user, size: '60x60', class_name: 'inline')

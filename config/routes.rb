@@ -9,5 +9,6 @@ Rails.application.routes.draw do
 
   resources :sessions, only: %i[create destroy]
   resources :users, only: %i[index show]
+  resources :videos, only: %i[index]
   resources :pages, except: %i[index], param: :slug, path: ''
 end

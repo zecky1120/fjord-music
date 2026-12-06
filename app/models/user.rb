@@ -3,6 +3,14 @@
 class User < ApplicationRecord
   has_many :videos, dependent: :destroy
 
+  def display_name
+    if name == nickname
+      name
+    else
+      "#{name}(#{nickname})"
+    end
+  end
+
   def self.find_or_create_from_discord_auth(discord_auth)
     is_owner = (new.owner_id.to_s == discord_auth.uid.to_s)
 
@@ -24,6 +32,14 @@ class User < ApplicationRecord
   def self.default_avatar(uid)
     index = (uid.to_i >> 22) % 6
     "#{Discordrb::API.cdn_url}/embed/avatars/#{index}.png"
+  end
+
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[id name]
+  end
+
+  def self.ransackable_associations(_auth_object = nil)
+    []
   end
 
   def owner_id

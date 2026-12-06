@@ -1,0 +1,45 @@
+<%= search_form_for @q, url: @user ? user_path(@user) : videos_path, data: { action: "turbo:submit-end->modal#close" }, method: :get do |f| %>
+  <% if @user %>
+    <%= f.hidden_field :user_id_eq, value: @user.id %>
+  <% else %>
+    <div>
+      <%= f.label :user_id_eq, 'ユーザーで絞る' %>
+      <%= f.collection_select :user_id_eq, @users, :id, :display_name, include_blank: 'すべて' %>
+    </div>
+  <% end %>
+  <div data-controller="toggle-radio">
+    <% current_active = params.dig(:q, :created_within).to_s %>
+    <div>
+      <%= f.label :created_within, 'すべて', value: '' %>
+      <%= f.radio_button :created_within, '', checked: current_active.blank?, data: { action: 'change->toggle-radio#toggle' } %>
+    </div>
+    <div>
+      <%= f.label :created_within, '1ヶ月以内', value: '1_month' %>
+      <%= f.radio_button :created_within, '1_month', checked: current_active == '1_month', data: { action: 'change->toggle-radio#toggle' } %>
+    </div>
+    <div>
+      <%= f.label :created_within, '6ヶ月以内', value: '6_months' %>
+      <%= f.radio_button :created_within, '6_months', checked: current_active == '6_months', data: { action: 'change->toggle-radio#toggle' } %>
+    </div>
+    <div>
+      <%= f.label :created_within, '1年以内', value: '1_year' %>
+      <%= f.radio_button :created_within, '1_year', checked: current_active == '1_year', data: { action: 'change->toggle-radio#toggle' } %>
+    </div>
+    <div>
+      <%= f.label :created_within, '期間を指定する', value: 'period_type_custom' %>
+      <%= f.radio_button :created_within, 'period_type_custom', checked: current_active == 'period_type_custom', data: { action: 'change->toggle-radio#toggle', toggle_radio_target: 'trigger' } %>
+    </div>
+    <div data-toggle-radio-target='content' class="hidden">
+      <p><%= f.label :created_at_gteq, '開始日' %></p>
+      <%= f.date_field :created_at_gteq, data: { toggle_radio_target: 'input' } %>
+      <p><%= f.label :created_at_lteq_end_of_day, '終了日' %></p>
+      <%= f.date_field :created_at_lteq_end_of_day, data: { toggle_radio_target: 'input' } %>
+    </div>
+  </div>
+  <div>
+    <%= f.label :title_or_user_name_i_cont, 'フリーワード' %>
+    <%= f.search_field :title_or_user_name_i_cont %>
+  </div>
+
+  <%= f.submit '検索' %>
+<% end %>
