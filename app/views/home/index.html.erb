@@ -1,15 +1,31 @@
 <% if current_user %>
-  <h1>今日の一曲</h1>
-  <p>Find me in app/views/home/index.html.erb</p>
-  <hr>
-  <% if @videos.present? %>
-    <%= render @videos %>
-  <% else %>
-    投稿はまだありません
-  <% end %>
+<article class='flex flex-col gap-6'>
+  <h1 class='font-bold text-[20px] sm:text-[24px]'>みんなの今日の一曲</h1>
+  <%= render 'videos/index' %>
+</article>
 <% else %>
-  <h1>LOGO</h1>
-  <p>好きな曲を、新しいコミュニティへ繋げる。</p>
-  <p>フィヨルドブートキャンプ専用のDiscord連携サービスです。<br>「今日の一曲」チャンネルに投稿されたYouTubeの曲を、本サービスでは、一覧表示したりメンバーごとの曲リストを見ることが出来るサービスです!</p>
-  <%= button_to "discordでログイン", "/auth/discord", method: :post, data: { turbo: false } %>
+<div class='min-h-screen grid grid-cols-1 lg:grid-cols-2'>
+  <section class='p-[16px] flex min-h-[500px] items-center justify-center'>
+    <div class='w-full max-w-xl text-center'>
+      <h1 class='flex justify-center logo'>
+        <%= image_tag 'logo.svg', alt: 'FJORD MUSUIC' %>
+      </h1>
+      <p class='dela-gothic-one-regular text-[19px] main-lead'>好きな曲を、新しいコミュニティへ繋げる。</p>
+      <div class='mt-8 text-sm leading-7 tracking-wide sm:text-base'>
+        <p>FBC専用のDiscord連携サービスです。<br><b>「今日の一曲」</b>チャンネルに投稿されたYouTubeの曲を、<br>本サービスでは、一覧表示したりメンバーごとの曲リストを見ることが出来るサービスです！</p>
+      </div>
+      <div class='mt-8'>
+        <%= button_to '/auth/discord', class: 'rounded-sm pt-3 pb-3 pl-5 pr-5 cursor-pointer btn-primary hover:opacity-85 focus:outline-2 focus:outline-offset-2 focus:outline-violet-500', method: :post, data: { turbo: false } do %>
+          <span class='flex items-center gap-2'><%= image_tag 'ico-discord.svg', alt: 'Discord' %>ログインする</span>
+        <% end %>
+      </div>
+    </div>
+  </section>
+  <div class='relative min-h-[500px]'>
+    <%= image_tag 'pht-mainVisual01.jpg', class: 'absolute inset-0 lg:h-full w-full object-cover', alt: '音楽を聴きながらパソコンを操作する女性' %>
+    <div class='absolute top-10 left-8 lg:top-auto lg:bottom-10'>
+      <%= image_tag 'img-mainVisual-en-text.svg', class: 'w-80 sm:w-100 md:w-120 lg:w-auto', alt: 'Connect songs, Build community.' %>
+    </div>
+  </div>
+</div>
 <% end %>

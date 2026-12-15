@@ -4,6 +4,14 @@
   font-style: normal;
 }
 
-.inter-semibold {
-  font-weight: 600;
+.plus-jakarta-sans-regular {
+  font-weight: 400;
+}
+
+.plus-jakarta-sans-medium {
+  font-weight: 500;
+}
+
+.plus-jakarta-sans-bold {
+  font-weight: 700;
 }

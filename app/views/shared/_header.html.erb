@@ -1,0 +1,45 @@
+<% if current_user %>
+<header class='fixed top-0 left-0 z-50 w-full pointer-events-none'>
+  <div class='flex'>
+    <nav class='pointer-events-auto shrink-0 h-[64px] bg-black gap-4 flex items-center order-1 pr-[16px] md:flex-col md:justify-between md:pt-[20px] md:pb-[20px] md:w-[64px] md:h-screen md:order-0 md:p-0'>
+      <%= link_to user_path(current_user), class: 'shrink-0 hover:opacity-85' do %>
+        <%= user_avatar(current_user, size: '32x32', class_name: 'rounded-full object-cover md:w-[36px] md:h-[36px]') %>
+      <% end %>
+      <%= button_tag type: 'button', class: 'flex items-center cursor-pointer' do %>
+        <span class='material-symbols-outlined text-white'>menu</span>
+      <% end %>
+    </nav>
+    <nav class='pointer-events-auto w-full bg-black flex flex-row items-center justify-between order-0 pl-[16px] pr-[16px] md:h-[76px] md:order-1 header-mainbar'>
+      <p class='header-logo mr-[16px]'>
+        <%= link_to root_path do %>
+          <%= image_tag 'logo.svg',
+            class: 'max-w-full h-auto w-[200px] md:w-[250px]',
+            width: '300',
+            height: '27',
+            alt: 'FJORD MUSIC' %>
+        <% end %>
+      </p>
+      <div data-controller='modal' data-action='turbo:before-cache@document->modal#close pageshow@window->modal#close'>
+        <%= button_tag type: 'button', class: 'flex items-center gap-1 rounded-sm p-2 cursor-pointer btn-sort btn-primary hover:opacity-85 md:p-3', data: { action: 'modal#open' } do %>
+          <span class="material-symbols-outlined !text-[20px] md:text-[24px]">tune</span>
+          <span class='sr-only md:not-sr-only'>絞り込み検索</span>
+        <% end %>
+
+        <div class='relative'>
+          <dialog class='w-full max-w-[400px] bg-white rounded-sm absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'
+            data-modal-target='dialog'
+            data-action='click->modal#clickOutside'>
+            <div class='flex items-center justify-between pt-[16px] pl-[24px] pb-[16px] pr-[24px] search-title'>
+              <p class='text-[18px]'>絞り込み検索</p>
+              <button type='button' data-action='click->modal#close' class='leading-none text-[28px] cursor-pointer btn-close'>
+                <span class='material-symbols-outlined'>cancel</span>
+              </button>
+            </div>
+            <%= render 'shared/search_form' %>
+          </dialog>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<% end %>

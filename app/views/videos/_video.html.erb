@@ -1,14 +1,31 @@
-<% if video.thumbnail.present? %>
-  <figure>
-    <img src="<%= video.thumbnail %>" alt="<%= video.title %>">
-  </figure>
-<% else %>
-<% end %>
-<div>ユーザーネーム: <%= link_to "#{user_name(video.user)}", user_path(video.user) %>
-<%= user_avatar(video.user, size: '30x30') %></div>
-<% if video.caption.present? %>
-  <div>キャプション: <%= video.caption %></div>
-<% end %>
-<div>動画名: <%= link_to "#{video.title}", "#{video.url}", target: "_blank", rel: "noopener noreferrer" %></div>
-<p><time>投稿日: <%= l video.created_at, formats: :long %></time></p>
-<hr>
+<section class='flex items-center gap-4 video-item'>
+  <%= link_to video.url, class: 'video-thumbnail-link', target: '_blank', rel: 'noopener noreferrer' do %>
+    <% if video.thumbnail.present? %>
+      <figure class='size-23 sm:size-30 flex justify-center align-center rounded-sm movie'>
+        <%= image_tag video.thumbnail, class: 'rounded-sm object-cover', alt: video.title, lading: 'lazy' %>
+      </figure>
+    <% else %>
+      <figure class='size-23 sm:size-30 flex justify-center align-center rounded-sm playlist'>
+        <%= image_tag 'ico-playlist.svg', class: 'w-[32px] sm:w-[48px] playlist', alt: '' %>
+      </figure>
+    <% end %>
+  <% end %>
+  <div class='w-full flex flex-col gap-4'>
+    <div class='flex flex-col gap-2'>
+      <h2 class='flex items-start font-bold gap-2 video-title'>
+        <%= image_tag 'ico-play.svg', class: 'w-[16px] sm:w-[20px] mt-1', alt: '' %>
+        <%= link_to "#{video.title}", "#{video.url}", class: 'text-[16px] sm:text-[18px] text-ellipsis line-clamp-2 video-title-link', target: "_blank", rel: "noopener noreferrer" %>
+      </h2>
+      <% if video.caption.present? %>
+        <p class='text-[12px] sm:text-[14px] video-caption'><%= video.caption %></p>
+      <% end %>
+    </div>
+    <div class='flex items-center justify-between'>
+      <time class='text-[12px] sm:text-[13px] video-published'><%= l video.created_at, formats: :long %></time>
+      <%= link_to user_path(video.user), class: 'flex items-center gap-1 hover:underline' do %>
+        <%= user_avatar(video.user, size: '24x24', class_name: 'rounded-full object-cover') %>
+        <span class='text-[12px] sm:text-[13px] video-posted-user-name'><%= user_name(video.user) %></span>
+      <% end %>
+    </div>
+  </div>
+</section>

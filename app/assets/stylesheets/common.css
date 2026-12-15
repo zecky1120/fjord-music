@@ -1,0 +1,31 @@
+body {
+  font-family: "Plus Jakarta Sans", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "YuGothic", "游ゴシック体", "Yu Gothic", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  background-color: #242424;
+  color: #fff;
+}
+/*
+カラー
+*/
+.btn-primary {
+  background-color: #7D39EB;
+}
+/*
+検索フォーム
+*/
+.search-title {
+  border-bottom: 1px solid #ccc;
+}
+.btn-close {
+  color: #B8B8B8;
+}
+.form-field-select::after {
+  font-family: 'Material Symbols Outlined';
+  content: 'keyboard_arrow_down';
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #000;
+  position: absolute;
+  right: 32px;
+}
