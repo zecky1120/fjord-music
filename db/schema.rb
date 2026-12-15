@@ -10,42 +10,40 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_31_083857) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_125912) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "pages", force: :cascade do |t|
-    t.text "content"
-    t.datetime "created_at", null: false
-    t.string "slug"
     t.string "title"
+    t.string "slug"
+    t.string "content"
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["slug"], name: "index_pages_on_slug", unique: true
-    t.index ["title"], name: "index_pages_on_title", unique: true
   end
 
   create_table "users", force: :cascade do |t|
-    t.boolean "admin", default: false, null: false
-    t.string "avatar_url"
-    t.datetime "created_at", null: false
     t.string "name"
     t.string "nickname"
-    t.boolean "owner", default: false, null: false
-    t.string "provider"
+    t.string "avatar_url"
     t.string "uid"
+    t.string "provider"
+    t.boolean "admin", default: false, null: false
+    t.boolean "owner", default: false, null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
   create_table "videos", force: :cascade do |t|
-    t.text "caption"
-    t.datetime "created_at", null: false
-    t.string "discord_channel_id"
-    t.string "discord_message_id"
-    t.string "thumbnail"
-    t.string "title"
-    t.datetime "updated_at", null: false
-    t.string "url"
     t.bigint "user_id", null: false
+    t.string "title"
+    t.string "url"
+    t.string "thumbnail"
+    t.text "caption"
+    t.string "discord_message_id"
+    t.string "discord_channel_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_videos_on_user_id"
   end
 

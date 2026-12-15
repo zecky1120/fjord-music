@@ -1,32 +1,49 @@
-<div class="mb-3" data-controller="markdown">
-
-<label class="ms-2">
-  <input type="checkbox"
-    data-markdown-target="previewSwitch" data-action="markdown#togglePreview">
-  Preview
-</label>
-
-<%= form_with model: page do |f| %>
+<div data-controller="markdown">
+<%= form_with model: page, class: 'flex flex-col gap-4' do |f| %>
   <%= render 'errors', object: f.object %>
-  <div>
-    <%= f.label :title, 'ページタイトル' %>
-    <%= f.text_field :title %>
+  <div class='flex flex-row gap-3'>
+    <div class='w-full flex flex-col gap-3'>
+      <%= f.label :title, 'タイトル', class: 'text-[14px] text-gray-300' %>
+      <%= f.text_field :title, class: 'border border-gray-300 bg-white text-black rounded-sm p-[8px]', placeholder: '利用規約' %>
+    </div>
+    <div class='w-full flex flex-col gap-3'>
+      <%= f.label :slug, 'スラッグ', class: 'text-[14px] text-gray-300' %>
+      <%= f.text_field :slug, class: 'border border-gray-300 bg-white text-black rounded-sm p-[8px]', placeholder: 'about' %>
+    </div>
   </div>
 
-  <div>
-    <%= f.label :slug, 'URLスラッグ（例: about）' %>
-    <%= f.text_field :slug %>
+  <div class='flex flex-col gap-3'>
+    <div class="flex items-center justify-between">
+      <%= f.label :content, '本文（markdown方式）', class: 'text-[14px] text-gray-300' %>
+      <div class="inline-flex items-center gap-2">
+        <label class="flex items-center cursor-pointer relative" for="preview-switch">
+          <input type="checkbox"
+            class="peer h-5 w-5 cursor-pointer appearance-none rounded shadow border border-slate-300 bg-white checked:bg-purple-600 checked:border-purple-600"
+            id="preview-switch"
+            data-markdown-target="previewSwitch"
+            data-action="markdown#togglePreview" />
+
+          <span class="absolute text-white opacity-0 peer-checked:opacity-100 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+            ✓
+          </span>
+        </label>
+
+        <label class="cursor-pointer text-gray-300 text-sm" for="preview-switch">
+          プレビュー
+        </label>
+      </div>
+    </div>
+
+    <%= f.text_area :content,
+      rows: 20,
+      class: 'w-full border border-gray-300 bg-white text-black rounded-sm p-[16px]',
+      data: { markdown_target: "editor" } %>
   </div>
 
-  <div>
-    <%= f.label :content, '本文' %>
-    <%= f.text_area :content, rows: 10, data: { markdown_target: "editor" } %>
-  </div>
+  <div data-markdown-target="preview" class="hidden page-container"></div>
 
-  <div data-markdown-target="preview" class="hidden"></div>
-
-  <div>
-    <%= f.submit '保存する' %>
+  <div class='flex justify-center'>
+    <%= f.submit '保存する', class: 'text-white rounded-sm pt-3 pb-3 pl-5 pr-5 cursor-pointer btn-primary hover:opacity-85 focus:outline-2 focus:outline-offset-2 focus:outline-violet-500' %>
   </div>
 <% end %>
 </div>

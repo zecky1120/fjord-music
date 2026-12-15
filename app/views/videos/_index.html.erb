@@ -1,0 +1,9 @@
+<article class='flex flex-col gap-6'>
+  <% if @videos.present? %>
+    <%= render @videos %>
+  <% elsif params[:q].present? %>
+    No Results Found.
+  <% else %>
+    No Movie Posted Yet.
+  <% end %>
+</article>

@@ -1,5 +1,4 @@
-<div>
-  <h1 class="font-bold text-4xl">Pages#edit</h1>
-  <p>Find me in app/views/pages/edit.html.erb</p>
+<article class='flex flex-col gap-6'>
+  <h1 class="font-bold text-[24px]"><%= @page.title %>の編集</h1>
   <%= render 'form', page: @page %>
-</div>
+</article>

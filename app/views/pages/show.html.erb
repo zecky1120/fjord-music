@@ -1,9 +1,10 @@
-<div>
-  <h1 class="font-bold text-4xl"><%= @page.title %></h1>
-  <div>
+<article class='flex flex-col gap-6'>
+  <h1 class="font-bold text-[20px] sm:text-[24px]"><%= @page.title %></h1>
+  <div class='page-container'>
     <%= markdown(@page.content) %>
   </div>
-  <hr>
-  <%= link_to '編集する', edit_page_path(@page.slug) %>
-  <%= link_to '削除する', page_path(@page.slug), data: { turbo_method: :delete, turbo_confirm: '本当に削除しますか?' } %>
-</div>
+  <div class='flex justify-between'>
+    <%= link_to '編集する', edit_page_path(@page.slug) %>
+    <%= link_to '削除する', page_path(@page.slug), data: { turbo_method: :delete, turbo_confirm: '本当に削除しますか?' } %>
+  </div>
+</article>

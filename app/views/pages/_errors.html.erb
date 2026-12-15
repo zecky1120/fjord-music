@@ -1,5 +1,5 @@
 <% if object.errors.any? %>
-  <div id="error_explanation" style="color: red;">
+  <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4" role="alert">
     <ul>
       <% object.errors.full_messages.each do |message| %>
         <li><%= message %></li>

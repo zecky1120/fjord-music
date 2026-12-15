@@ -1,0 +1,20 @@
+.page-container p, .page-container ol, .page-container ul {
+  margin-bottom: 32px;
+}
+.page-container ol p, .page-container ul p {
+  margin-bottom: 16px;
+}
+.page-container h2 {
+  font-weight: bold;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+.page-container ol, .page-container ul {
+  padding-left: 20px;
+}
+.page-container ol li {
+  list-style: decimal;
+}
+.page-container ul li {
+  list-style: disc;
+}
