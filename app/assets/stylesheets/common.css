@@ -2,7 +2,7 @@ body {
   font-family: "Plus Jakarta Sans", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "YuGothic", "游ゴシック体", "Yu Gothic", sans-serif;
   font-optical-sizing: auto;
   font-weight: 400;
-  background-color: #242424;
+  background-color: #191919;
   color: #fff;
 }
 /*
@@ -14,9 +14,6 @@ body {
 /*
 検索フォーム
 */
-.search-title {
-  border-bottom: 1px solid #ccc;
-}
 .btn-close {
   color: #B8B8B8;
 }

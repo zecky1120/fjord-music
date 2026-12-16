@@ -5,9 +5,14 @@
       <%= link_to user_path(current_user), class: 'shrink-0 hover:opacity-85' do %>
         <%= user_avatar(current_user, size: '32x32', class_name: 'rounded-full object-cover md:w-[36px] md:h-[36px]') %>
       <% end %>
-      <%= button_tag type: 'button', class: 'flex items-center cursor-pointer' do %>
-        <span class='material-symbols-outlined text-white'>menu</span>
-      <% end %>
+      <div class='relative' data-controller='dropdown' data-action='click@window->dropdown#hide turbo:before-cache@document->dropdown#hide'>
+        <%= button_tag type: 'button', class: 'flex items-center cursor-pointer', data: { dropdown_target: 'dropdown', action: 'click->dropdown#toggle' } do %>
+          <span class='material-symbols-outlined text-white'>menu</span>
+        <% end %>
+        <nav data-dropdown-target='menu' class='hidden absolute bottom-0 left-full ml-4 z-10 rounded-sm border border-gray-200 bg-white text-gray-500 min-w-[300px]'>
+          <%= render 'layouts/menu' %>
+        </nav>
+      </div>
     </nav>
     <nav class='pointer-events-auto w-full bg-black flex flex-row items-center justify-between order-0 pl-[16px] pr-[16px] md:h-[76px] md:order-1 header-mainbar'>
       <p class='header-logo mr-[16px]'>
@@ -26,10 +31,11 @@
         <% end %>
 
         <div class='relative'>
-          <dialog class='w-full max-w-[400px] bg-white rounded-sm absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'
+          <dialog class='w-full max-w-[400px] bg-white rounded-sm absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+         backdrop:bg-transparent backdrop:backdrop-blur-sm'
             data-modal-target='dialog'
             data-action='click->modal#clickOutside'>
-            <div class='flex items-center justify-between pt-[16px] pl-[24px] pb-[16px] pr-[24px] search-title'>
+            <div class='flex items-center justify-between pt-[16px] pl-[24px] pb-[16px] pr-[24px] border-b-1 border-gray-300 search-title'>
               <p class='text-[18px]'>絞り込み検索</p>
               <button type='button' data-action='click->modal#close' class='leading-none text-[28px] cursor-pointer btn-close'>
                 <span class='material-symbols-outlined'>cancel</span>
