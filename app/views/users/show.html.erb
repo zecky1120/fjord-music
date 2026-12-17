@@ -1,7 +1,8 @@
+<% set_meta_tags title: "#{user_name(@user)}の投稿一覧", description: "#{user_name(@user)}の投稿一覧です。", og: { title: :title, description: :description } %>
 <article class='flex flex-col gap-6'>
   <h1 class='flex items-start gap-2 font-bold text-[20px] sm:text-[24px]'>
     <%= user_avatar(@user, size: '40x40', class_name: 'rounded-full object-cover shrink-0') %>
-    <span class='min-w-0 break-words'><%= user_name(@user) %></span>
+    <span class='min-w-0 break-words'><%= user_name(@user) %>の投稿一覧</span>
   </h1>
   <%= render 'videos/index' %>
 </article>
