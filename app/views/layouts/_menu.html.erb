@@ -1,4 +1,7 @@
 <ul class='flex flex-col'>
+  <li class='border-b border-gray-200 last:border-b-0'>
+    <%= link_to '自分の投稿一覧', user_path(current_user), class: 'block text-[14px] p-[12px] hover:bg-gray-100' %>
+  </li>
 <% static_pages&.each do |static_page| %>
   <li class='border-b border-gray-200 last:border-b-0'>
     <%= link_to static_page.title, page_path(slug: static_page.slug), class: 'block text-[14px] p-[12px] hover:bg-gray-100' %>
@@ -9,4 +12,7 @@
     </li>
   <% end %>
 <% end %>
+  <li class='border-b border-gray-200 last:border-b-0'>
+    <%= link_to 'ログアウト', logout_path, class: 'block text-[14px] p-[12px] hover:bg-gray-100' %>
+  </li>
 </ul>

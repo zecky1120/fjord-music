@@ -20,11 +20,11 @@
         <p class='text-[12px] sm:text-[14px] video-caption'><%= video.caption %></p>
       <% end %>
     </div>
-    <div class='flex items-center justify-between'>
+    <div class='flex items-center justify-between gap-2'>
       <time class='text-[12px] sm:text-[13px] video-published'><%= l video.created_at, formats: :long %></time>
       <%= link_to user_path(video.user), class: 'flex items-center gap-1 hover:underline' do %>
         <%= user_avatar(video.user, size: '24x24', class_name: 'rounded-full object-cover') %>
-        <span class='text-[12px] sm:text-[13px] video-posted-user-name'><%= user_name(video.user) %></span>
+        <span class=' text-ellipsis line-clamp-1 text-[12px] sm:text-[13px] video-posted-user-name'><%= user_name(video.user) %></span>
       <% end %>
     </div>
   </div>

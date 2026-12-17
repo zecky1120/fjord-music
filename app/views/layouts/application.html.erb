@@ -1,21 +1,16 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Fjord Music" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Fjord Music">
     <meta name="mobile-web-app-capable" content="yes">
+    <%= display_meta_tags(default_meta_tags) %>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-
     <%= yield :head %>
-
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
     <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
-    <%= favicon_link_tag "apple-touch-icon.png", rel: "apple-touch-icon", sizes: "180x180", type: "image/png" %>
-    <%= favicon_link_tag "favicon.ico" %>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
@@ -32,7 +27,7 @@
     <% if current_user %>
       <div class="@container">
         <div class="flex flex-col @2xl:flex-row">
-          <main class="w-full max-w-2xl mx-auto pl-[16px] pr-[16px] pt-[100px] pb-[100px] sm:pt-[120px] sm:pb-[120px]">
+          <main class="w-full max-w-2xl mx-auto pl-[16px] pr-[16px] pt-[100px] pb-[100px] md:pt-[120px] md:pb-[120px]">
             <%= yield %>
           </main>
         </div>
