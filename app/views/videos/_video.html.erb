@@ -1,4 +1,4 @@
-<section class='flex items-center gap-4 video-item'>
+<section class='flex items-strech gap-4 video-item'>
   <%= link_to video.url, class: 'video-thumbnail-link', target: '_blank', rel: 'noopener noreferrer' do %>
     <% if video.thumbnail.present? %>
       <figure class='size-23 sm:size-30 flex justify-center align-center rounded-sm movie'>
@@ -10,21 +10,26 @@
       </figure>
     <% end %>
   <% end %>
-  <div class='w-full flex flex-col gap-4'>
+  <div class='w-full flex flex-col gap-4 pt-1'>
     <div class='flex flex-col gap-2'>
       <h2 class='flex items-start font-bold gap-2 video-title'>
         <%= image_tag 'ico-play.svg', class: 'w-[16px] sm:w-[20px] mt-1', alt: '' %>
         <%= link_to "#{video.title}", "#{video.url}", class: 'text-[16px] sm:text-[18px] text-ellipsis line-clamp-2 video-title-link', target: "_blank", rel: "noopener noreferrer" %>
       </h2>
       <% if video.caption.present? %>
-        <p class='text-[12px] sm:text-[14px] video-caption'><%= video.caption %></p>
+        <div data-controller='read-more'>
+          <p data-read-more-target='content' class='text-[12px] sm:text-[14px] text-ellipsis line-clamp-1 video-caption'><%= video.caption %></p>
+          <p data-read-more-target='buttonWrapper' class='hidden justify-end'>
+            <%= button_tag '続きを読む', type: 'button', class: 'cursor-pointer text-[13px] text-gray-400 hover:underline', data: { read_more_target: 'button', action: 'turbo:before-cache@document->read-more#toggle click->read-more#toggle' } %>
+          <p>
+        </div>
       <% end %>
     </div>
     <div class='flex items-center justify-between gap-2'>
       <time class='text-[12px] sm:text-[13px] video-published'><%= l video.created_at, formats: :long %></time>
       <%= link_to user_path(video.user), class: 'flex items-center gap-1 hover:underline' do %>
         <%= user_avatar(video.user, size: '24x24', class_name: 'rounded-full object-cover') %>
-        <span class=' text-ellipsis line-clamp-1 text-[12px] sm:text-[13px] video-posted-user-name'><%= user_name(video.user) %></span>
+        <span class='text-ellipsis line-clamp-1 text-[12px] sm:text-[13px] video-posted-user-name'><%= user_name(video.user) %></span>
       <% end %>
     </div>
   </div>
