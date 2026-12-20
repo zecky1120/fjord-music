@@ -1,16 +1,41 @@
 .page-container p, .page-container ol, .page-container ul {
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+.page-container p:has(+ *), .page-container ol li:last-child, .page-container ul li:last-child {
   margin-bottom: 32px;
+}
+.page-container ol *, .page-container ul * {
+  margin-bottom: 0;
 }
 .page-container ol p, .page-container ul p {
   margin-bottom: 16px;
 }
-.page-container h2 {
+.page-container h2, .page-container h3, .page-container h4, .page-container h5, .page-container h6 {
   font-weight: bold;
-  font-size: 20px;
+  margin-top: 16px;
   margin-bottom: 16px;
 }
+.page-container h2 {
+  font-size: 20px;
+}
+.page-container h3 {
+  font-size: 18px;
+}
+.page-container h3 {
+  font-size: 16px;
+}
+.page-container h4 {
+  font-size: 15px;
+}
+.page-container h5 {
+  font-size: 14px;
+}
+.page-container h6 {
+  font-size: 13px;
+}
 .page-container ol, .page-container ul {
-  padding-left: 20px;
+  padding-left: 28px;
 }
 .page-container ol li {
   list-style: decimal;
