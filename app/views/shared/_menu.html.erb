@@ -13,6 +13,6 @@
     </li>
   <% end %>
   <li class='border-b border-gray-200 last:border-b-0'>
-    <%= link_to 'ログアウト', logout_path, class: 'block text-[14px] p-[12px] hover:bg-gray-100' %>
+    <%= link_to 'ログアウト', logout_path, data: { turbo_method: :delete, turbo_confirm: '本当にログアウトしますか?' }, class: 'block text-[14px] p-[12px] hover:bg-gray-100' %>
   </li>
 </ul>

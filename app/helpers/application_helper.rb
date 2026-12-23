@@ -26,18 +26,18 @@ module ApplicationHelper
                            attributes: %w[href target rel class])
   end
 
-  def default_meta_tags
+  def default_meta_tags # rubocop:disable Metrics/MethodLength
     {
       site: '🎶Fjord Music🎵',
-      title: 'みんなの今日の一曲',
+      title: '今日の一曲',
       reverse: true,
       description: 'こちらはFBC専用のDiscord連携サービスです。特定のチャンネルに投稿されたYouTubeの曲を、本サービスでは、一覧表示したりメンバーごとの曲リストを見ることが出来るサービスです!',
       separator: '|',
       canonical: request.original_url,
-      noindex: ! Rails.env.production?,
-      icon: [                    #favicon、apple用アイコンを指定する
+      noindex: !Rails.env.production?,
+      icon: [
         { href: image_url('favicon.ico') },
-        { href: image_url('apple-touch-icon.png'), rel: 'apple-touch-icon', sizes: '180x180', type: 'image/png' },
+        { href: image_url('apple-touch-icon.png'), rel: 'apple-touch-icon', sizes: '180x180', type: 'image/png' }
       ],
       og: {
         site_name: :site,
@@ -46,7 +46,7 @@ module ApplicationHelper
         type: 'website',
         url: request.original_url,
         image: image_url('ogp-image.png'),
-        locale: 'ja_JP',
+        locale: 'ja_JP'
       }
     }
   end

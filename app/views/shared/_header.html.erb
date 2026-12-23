@@ -1,38 +1,25 @@
 <% if current_user %>
-<header class='fixed top-0 left-0 z-50 w-full pointer-events-none'>
-  <div class='flex'>
-    <nav class='pointer-events-auto shrink-0 h-[64px] bg-black gap-4 flex items-center order-1 pr-[16px] md:flex-col md:justify-between md:pt-[20px] md:pb-[20px] md:w-[64px] md:h-screen md:order-0 md:p-0'>
-      <%= link_to user_path(current_user), class: 'shrink-0 hover:opacity-85' do %>
-        <%= user_avatar(current_user, size: '32x32', class_name: 'rounded-full object-cover md:w-[36px] md:h-[36px]') %>
+<header class='fixed top-0 left-0 z-50 w-full'>
+  <nav class='w-full bg-black flex flex-row items-center justify-between p-[16px] pt-[16px] pb-[16px] md:pl-[24px] md:pr-[24px] header-mainbar'>
+    <p class='header-logo mr-[16px]'>
+      <%= link_to root_path do %>
+        <%= image_tag 'logo.svg',
+          class: 'max-w-full h-auto w-[200px] md:w-[250px]',
+          width: '300',
+          height: '27',
+          alt: 'FJORD MUSIC' %>
       <% end %>
-      <div class='relative' data-controller='dropdown' data-action='click@window->dropdown#hide turbo:before-cache@document->dropdown#hide'>
-        <%= button_tag type: 'button', class: 'flex items-center cursor-pointer', data: { dropdown_target: 'dropdown', action: 'click->dropdown#toggle' } do %>
-          <span class='material-symbols-outlined text-white'>menu</span>
-        <% end %>
-        <nav data-dropdown-target='menu' class='hidden absolute z-10 rounded-sm border border-gray-200 bg-white text-gray-500 min-w-[300px] right-[0px] mt-4 md:bottom-0 md:left-full md:ml-4'>
-          <%= render 'layouts/menu' %>
-        </nav>
-      </div>
-    </nav>
-    <nav class='pointer-events-auto w-full bg-black flex flex-row items-center justify-between order-0 pl-[16px] pr-[16px] md:h-[76px] md:order-1 header-mainbar'>
-      <p class='header-logo mr-[16px]'>
-        <%= link_to root_path do %>
-          <%= image_tag 'logo.svg',
-            class: 'max-w-full h-auto w-[200px] md:w-[250px]',
-            width: '300',
-            height: '27',
-            alt: 'FJORD MUSIC' %>
-        <% end %>
-      </p>
+    </p>
+    <div class='flex items-center gap-5'>
       <div data-controller='modal' data-action='turbo:before-cache@document->modal#close pageshow@window->modal#close'>
         <%= button_tag type: 'button', class: 'flex items-center gap-1 rounded-sm p-2 cursor-pointer btn-sort btn-primary hover:opacity-85 md:p-3', data: { action: 'modal#open' } do %>
           <span class="material-symbols-outlined !text-[20px] md:text-[24px]">tune</span>
-          <span class='sr-only md:not-sr-only'>絞り込み検索</span>
+          <span class='sr-only md:not-sr-only md:text-[14px]'>絞り込み検索</span>
         <% end %>
 
         <div class='relative'>
           <dialog class='w-full max-w-[400px] bg-white rounded-sm absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
-         backdrop:bg-transparent backdrop:backdrop-blur-sm'
+          backdrop:bg-transparent backdrop:backdrop-blur-sm'
             data-modal-target='dialog'
             data-action='click->modal#clickOutside'>
             <div class='flex items-center justify-between pt-[16px] pl-[24px] pb-[16px] pr-[24px] border-b-1 border-gray-300 search-title'>
@@ -45,7 +32,19 @@
           </dialog>
         </div>
       </div>
-    </nav>
-  </div>
+      <%= link_to user_path(current_user), class: 'shrink-0 hover:opacity-85' do %>
+        <%= user_avatar(current_user, size: '32x32', class_name: 'rounded-full object-cover md:w-[36px] md:h-[36px]') %>
+      <% end %>
+      <div class='relative' data-controller='dropdown' data-action='click@window->dropdown#hide turbo:before-cache@document->dropdown#hide'>
+        <%= button_tag type: 'button', class: 'flex items-center cursor-pointer', data: { dropdown_target: 'dropdown', action: 'click->dropdown#toggle' } do %>
+          <span class='material-symbols-outlined text-white'>menu</span>
+        <% end %>
+        <nav data-dropdown-target='menu' class='hidden absolute z-10 rounded-sm border border-gray-200 bg-white text-gray-500 min-w-[300px] right-[0px] mt-4'>
+          <%= render 'shared/menu' %>
+        </nav>
+      </div>
+    </div>
+
+  </nav>
 </header>
 <% end %>

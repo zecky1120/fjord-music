@@ -21,7 +21,7 @@
           <p data-read-more-target='content' class='text-[12px] sm:text-[14px] text-ellipsis line-clamp-1 video-caption'><%= video.caption %></p>
           <p data-read-more-target='buttonWrapper' class='hidden justify-end'>
             <%= button_tag '続きを読む', type: 'button', class: 'cursor-pointer text-[13px] text-gray-400 hover:underline', data: { read_more_target: 'button', action: 'turbo:before-cache@document->read-more#toggle click->read-more#toggle' } %>
-          <p>
+          </p>
         </div>
       <% end %>
     </div>

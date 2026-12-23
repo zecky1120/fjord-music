@@ -1,0 +1,18 @@
+<% flash.each do |type, message| %>
+  <% next if message.blank? %>
+  <% style = case type.to_s
+     when "success"
+      "text-emerald-500 bg-emerald-50 border-emerald-400"
+     when "info"
+      "text-amber-500 bg-amber-50 border-amber-400"
+     when "danger"
+      "text-red-500 bg-red-50 border-red-400"
+  end %>
+  <div class='animate-flash relative w-full'>
+    <div class='absolute top-[100px] right-[16px] md:top-[120px] z-80'>
+      <div class='pl-4 pr-4 pt-2 pb-2 text-sm rounded-sm border <%= style %>' role='alert'>
+        <p class='font-semibold text-sm'><%= message %></p>
+      </div>
+    </div>
+  </div>
+<% end %>

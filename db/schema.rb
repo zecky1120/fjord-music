@@ -20,6 +20,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_125912) do
     t.string "content"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_pages_on_slug", unique: true
+    t.index ["title"], name: "index_pages_on_title", unique: true
   end
 
   create_table "users", force: :cascade do |t|
