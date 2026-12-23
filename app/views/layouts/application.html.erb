@@ -21,9 +21,7 @@
   </head>
   <body>
     <%= render 'shared/header' %>
-    <% if flash[:notice] %>
-      <%= notice %>
-    <% end %>
+    <%= render 'shared/flash' %>
     <% if current_user %>
       <div class="@container">
         <div class="flex flex-col @2xl:flex-row">

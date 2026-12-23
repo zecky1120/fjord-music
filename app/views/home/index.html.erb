@@ -1,10 +1,11 @@
-<% set_meta_tags title: 'みんなの今日の一曲' %>
 <% if current_user %>
+<% set_meta_tags title: '今日の一曲' %>
 <article class='flex flex-col gap-6'>
-  <h1 class='font-bold text-[20px] sm:text-[24px]'>みんなの今日の一曲</h1>
+  <h1 class='font-bold text-[20px] sm:text-[24px]'>今日の一曲</h1>
   <%= render 'videos/index' %>
 </article>
 <% else %>
+<% set_meta_tags title: '' %>
 <div class='min-h-screen grid grid-cols-1 lg:grid-cols-2'>
   <section class='p-[16px] flex min-h-[500px] items-center justify-center'>
     <div class='w-full max-w-xl text-center'>

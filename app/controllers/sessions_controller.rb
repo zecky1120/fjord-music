@@ -8,12 +8,12 @@ class SessionsController < ApplicationController
       reset_session
       login user
     end
-    redirect_to root_path, notice: 'ログインしました'
+    redirect_to root_path, success: 'ログインしました'
   end
 
   def destroy
     logout
-    redirect_to root_path, notice: 'ログアウトしました'
+    redirect_to root_path, danger: 'ログアウトしました'
   end
 
   private

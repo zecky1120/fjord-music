@@ -15,7 +15,7 @@ class PagesController < ApplicationController
 
   def update
     if @page.update(page_params)
-      redirect_to page_path(@page.slug), notice: 'ページを更新しました'
+      redirect_to page_path(@page.slug), success: 'ページを更新しました'
     else
       render :edit, status: :unprocessable_entity
     end
@@ -25,7 +25,7 @@ class PagesController < ApplicationController
     @page = Page.new(page_params)
 
     if @page.save
-      redirect_to page_path(@page.slug), notice: 'ページを作成しました'
+      redirect_to page_path(@page.slug), success: 'ページを作成しました'
     else
       render :new, status: :unprocessable_entity
     end
@@ -34,7 +34,7 @@ class PagesController < ApplicationController
   def destroy
     @page.destroy
 
-    redirect_to new_page_path, notice: 'ページを削除しました'
+    redirect_to new_page_path, danger: 'ページを削除しました'
   end
 
   private
@@ -48,8 +48,8 @@ class PagesController < ApplicationController
   end
 
   def admin_user
-    return if current_user.admin?
+    return if current_user&.admin?
 
-    redirect_to root_path, notice: '管理者権限が必要です'
+    redirect_to root_path, info: '管理者権限が必要です'
   end
 end
