@@ -32,9 +32,21 @@
           </dialog>
         </div>
       </div>
-      <%= link_to user_path(current_user), class: 'shrink-0 hover:opacity-85' do %>
-        <%= user_avatar(current_user, size: '32x32', class_name: 'rounded-full object-cover md:w-[36px] md:h-[36px]') %>
-      <% end %>
+      <div class='relative' data-controller='dropdown' data-action='click@window->dropdown#hide turbo:before-cache@document->dropdown#hide'>
+        <span class='shrink-0 hover:opacity-85 cursor-pointer' data-dropdown_target='button' data-action='click->dropdown#toggle'>
+          <%= user_avatar(current_user, size: '32x32', class_name: 'rounded-full object-cover md:w-[36px] md:h-[36px]') %>
+        </span>
+        <nav data-dropdown-target='menu' class='hidden absolute z-10 rounded-sm border border-gray-200 bg-white text-gray-500 min-w-[300px] right-[0px] mt-4'>
+          <ul class='flex flex-col'>
+            <li class='border-b border-gray-200 last:border-b-0'>
+              <%= link_to '自分の投稿一覧', user_path(current_user), class: 'block text-[14px] p-[12px] hover:bg-gray-100' %>
+            </li>
+            <li class='border-b border-gray-200 last:border-b-0'>
+              <%= link_to 'ログアウト', logout_path, data: { turbo_method: :delete, turbo_confirm: '本当にログアウトしますか?' }, class: 'block text-[14px] p-[12px] hover:bg-gray-100' %>
+            </li>
+          </ul>
+        </nav>
+      </div>
       <div class='relative' data-controller='dropdown' data-action='click@window->dropdown#hide turbo:before-cache@document->dropdown#hide'>
         <%= button_tag type: 'button', class: 'flex items-center cursor-pointer', data: { dropdown_target: 'dropdown', action: 'click->dropdown#toggle' } do %>
           <span class='material-symbols-outlined text-white'>menu</span>
@@ -44,7 +56,6 @@
         </nav>
       </div>
     </div>
-
   </nav>
 </header>
 <% end %>
