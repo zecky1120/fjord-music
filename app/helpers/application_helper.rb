@@ -28,10 +28,10 @@ module ApplicationHelper
 
   def default_meta_tags # rubocop:disable Metrics/MethodLength
     {
-      site: '🎶Fjord Music🎵',
+      site: 'Fjord🎶Music🎧',
       title: '今日の一曲',
       reverse: true,
-      description: 'こちらはFBC専用のDiscord連携サービスです。特定のチャンネルに投稿されたYouTubeの曲を、本サービスでは、一覧表示したりメンバーごとの曲リストを見ることが出来るサービスです!',
+      description: 'こちらはFBC専用のDiscord連携サービスです。「今日の一曲」チャンネルに投稿されたYouTubeの曲を、本サービスでは、一覧表示したりメンバーごとの曲リストを見ることが出来るサービスです!',
       separator: '|',
       canonical: request.original_url,
       noindex: !Rails.env.production?,
