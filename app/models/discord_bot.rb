@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class DiscordBot
+  include Rails.application.routes.url_helpers
+
   def initialize
     @bot = Discordrb::Bot.new(
       client_id: Rails.application.credentials.discord[:client_id],
@@ -22,8 +24,8 @@ class DiscordBot
     user = User.find_by(uid: event.message.author.id)
     return if user
 
-    url = 'http://127.0.0.1:3000'
-    event.respond("#{event.author.mention}\n初めまして!　👋初めての投稿ですね！\nまずは[ログイン](#{url})からお願いします!")
+    url = Rails.application.credentials.dig(:fronted_url)
+    event.respond("#{event.author.mention}\n初めまして! 👋初めての投稿ですね！\nまずは[ログイン](#{url})からお願いします!")
   end
 
   def message
@@ -34,8 +36,13 @@ class DiscordBot
 
       if discord_message.only_caption?
         event.respond("#{event.author.mention}\nYoutubeのURLも投稿してください")
+        next
+      elsif discord_message.urls?
+        event.respond("#{event.author.mention}\n2つ以上のURLは登録されません😰 URLは1つの投稿に、1つのみとなります🙇 ")
+        next
       elsif discord_message.except_youtube?
-        event.respond("#{event.author.mention}\n無効のURLです😓　YoutubeまたはYoutube MusicのURLを入力してください👍")
+        event.respond("#{event.author.mention}\n無効のURLです😓 YoutubeまたはYoutube MusicのURLを入力してください👍")
+        next
       end
 
       video_info = discord_message.call
