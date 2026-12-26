@@ -1,6 +1,6 @@
 <% if current_user %>
 <header class='fixed top-0 left-0 z-50 w-full'>
-  <nav class='w-full bg-black flex flex-row items-center justify-between p-[16px] pt-[16px] pb-[16px] md:pl-[24px] md:pr-[24px] header-mainbar'>
+  <nav class='w-full bg-black flex flex-row items-center justify-between p-[16px] pt-[16px] pb-[16px] md:pl-[24px] header-mainbar'>
     <p class='header-logo mr-[16px]'>
       <%= link_to root_path do %>
         <%= image_tag 'logo.svg',
@@ -48,7 +48,7 @@
         </nav>
       </div>
       <div class='relative' data-controller='dropdown' data-action='click@window->dropdown#hide turbo:before-cache@document->dropdown#hide'>
-        <%= button_tag type: 'button', class: 'flex items-center cursor-pointer', data: { dropdown_target: 'dropdown', action: 'click->dropdown#toggle' } do %>
+        <%= button_tag type: 'button', class: 'flex items-center justify-center cursor-pointer hover:opacity-70', data: { dropdown_target: 'dropdown', action: 'click->dropdown#toggle' } do %>
           <span class='material-symbols-outlined text-white'>menu</span>
         <% end %>
         <nav data-dropdown-target='menu' class='hidden absolute z-10 rounded-sm border border-gray-200 bg-white text-gray-500 min-w-[300px] right-[0px] mt-4'>

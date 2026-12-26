@@ -7,25 +7,29 @@ class DiscordMessage
   end
 
   def call
-    return unless YoutubeUrl.valid?(parse_url)
+    return unless YoutubeUrl.valid?(url)
 
     {
       caption: caption,
       discord_message_id: @event.message.id,
       discord_channel_id: @event.channel.id,
       title: title,
-      url: parse_url,
+      url: url,
       thumbnail: thumbnail,
       user_id: @event.message.author.id
     }
   end
 
   def only_caption?
-    caption.present? && parse_url.empty?
+    caption.present? && urls.empty?
   end
 
   def except_youtube?
-    parse_url.present? && !YoutubeUrl.valid?(parse_url)
+    url.present? && !YoutubeUrl.valid?(url)
+  end
+
+  def urls?
+    urls.size >= 2
   end
 
   private
@@ -35,12 +39,19 @@ class DiscordMessage
     parse_caption.gsub(/(^[[:space:]]+)|([[:space:]]+$)/, '')
   end
 
-  def parse_url
-    URI::DEFAULT_PARSER.make_regexp.match(@content).to_s
+  def url
+    return unless urls.one?
+
+    urls.first.join
+  end
+
+  def urls
+    url_regex = %r{(https?://[a-zA-Z0-9\-._~:/?#\[\]@!$&'()*+,;=%]+)}
+    @content.scan(url_regex)
   end
 
   def uri
-    Addressable::URI.parse(parse_url)
+    Addressable::URI.parse(url)
   end
 
   def youtube_id
@@ -87,11 +98,11 @@ class DiscordMessage
   end
 
   def playlist?
-    parse_url.include?('playlist?list=')
+    url.include?('playlist?list=')
   end
 
   def movie?
-    parse_url.include?('watch?v=')
+    url.include?('watch?v=')
   end
 
   def youtube_list_videos_info
